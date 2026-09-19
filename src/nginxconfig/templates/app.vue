@@ -125,8 +125,6 @@ THE SOFTWARE.
                     <h2>{{ $t('templates.app.globalConfig') }}</h2>
                     <Global :data="global"></Global>
 
-                    <DropletCallout></DropletCallout>
-
                     <h2>{{ $t('templates.app.setup') }}</h2>
                     <Setup
                         :data="{ domains: domains.filter((d) => d !== null), global, confFiles }"
@@ -184,7 +182,6 @@ THE SOFTWARE.
 
     import Domain from './domain.vue';
     import Global from './global.vue';
-    import DropletCallout from './callouts/droplet.vue';
     import ContributeCallout from './callouts/contribute.vue';
     import Setup from './setup.vue';
     import Footer from './footer.vue';
@@ -199,7 +196,6 @@ THE SOFTWARE.
             Footer,
             Domain,
             Global,
-            DropletCallout,
             ContributeCallout,
             Setup,
             NginxPrism,

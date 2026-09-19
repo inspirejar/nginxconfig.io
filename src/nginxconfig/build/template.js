@@ -35,7 +35,7 @@ const main = () => {
     // Inject our title now
     template = template.replace(
         '<block name="title"><title>DigitalOcean</title></block>',
-        '<title>NGINXConfig | DigitalOcean</title>',
+        '<title>NGINXConfig</title>',
     );
 
     // Inject our app mounting point

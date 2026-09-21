@@ -32,10 +32,20 @@ const main = () => {
     const buildDir = '../../../build';
     let template = fs.readFileSync(new URL(`${buildDir}/base.html`, import.meta.url), 'utf8');
 
-    // Inject our title now
+    // Inject our title and other <head> tags now (blank template mode ships none of these)
     template = template.replace(
         '<block name="title"><title>DigitalOcean</title></block>',
-        '<title>NGINXConfig</title>',
+        [
+            '<meta charset="utf-8">',
+            '<meta name="viewport" content="width=device-width, initial-scale=1">',
+            '<title>NGINXConfig</title>',
+            '<meta name="description" content="A simple GUI to generate nginx config files, with sensible defaults for performance, security and best practices.">',
+            '<link rel="icon" href="nginx.png">',
+            '<meta property="og:title" content="NGINXConfig">',
+            '<meta property="og:description" content="A simple GUI to generate nginx config files, with sensible defaults for performance, security and best practices.">',
+            '<meta property="og:image" content="banner.png">',
+            '<meta name="twitter:card" content="summary_large_image">',
+        ].join(''),
     );
 
     // Inject our app mounting point
